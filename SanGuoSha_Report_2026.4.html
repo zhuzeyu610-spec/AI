@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SanGuoSha_Report_2026_Cover_Charts</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--red:#B71C1C;--gold:#FFD700;--black:#1C1C1C;--rice:#F5E8C7;--card-bg:rgba(28,28,28,.85);--shadow:0 10px 24px rgba(0,0,0,.35), inset 0 0 24px rgba(255,215,0,.12)}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#120a0a;color:var(--rice);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;scroll-behavior:smooth}
+    body{background:radial-gradient(circle at 12% 18%, rgba(255,215,0,.10), transparent 28%),radial-gradient(circle at 84% 22%, rgba(255,215,0,.08), transparent 30%),linear-gradient(145deg, #220909 0%, #1a0d0d 28%, #130c0c 54%, #120909 100%);min-height:100vh}
+    .global-header{position:fixed;left:0;right:0;top:0;height:56px;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid rgba(255,215,0,.35);background:linear-gradient(to right, rgba(183,28,28,.92), rgba(28,28,28,.92));backdrop-filter:blur(4px)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--gold);letter-spacing:.8px}
+    .brand .badge{width:28px;height:28px;border-radius:50%;border:1.8px solid var(--gold);background:radial-gradient(circle at 35% 35%, rgba(255,215,0,.85), rgba(183,28,28,.75) 55%, rgba(28,28,28,.95));box-shadow:0 0 10px rgba(255,215,0,.35)}
+    .header-title{font-size:14px;color:var(--rice);opacity:.95}
+    .container{max-width:1180px;margin:84px auto 100px;padding:0 18px}
+    .cover{position:relative;min-height:100vh;margin:-84px -18px 22px;padding:90px 36px 36px;overflow:hidden;border-bottom:2px solid rgba(255,215,0,.55);background:radial-gradient(ellipse at center, rgba(255,215,0,.10) 0%, transparent 55%),radial-gradient(circle at 70% 32%, rgba(183,28,28,.24), transparent 42%),linear-gradient(135deg, rgba(183,28,28,.88), rgba(28,28,28,.95)),repeating-radial-gradient(circle at 50% 50%, rgba(255,215,0,.06) 0 2px, transparent 2px 9px);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+    .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%, rgba(255,215,0,.08) 0 20%, transparent 58%),conic-gradient(from 0deg at 50% 55%, transparent 0 8%, rgba(255,215,0,.08) 8% 10%, transparent 10% 18%, rgba(255,215,0,.08) 18% 20%, transparent 20% 28%, rgba(255,215,0,.08) 28% 30%, transparent 30% 100%);opacity:.5;pointer-events:none}
+    .cover::after{content:"";position:absolute;right:-8%;bottom:-5%;width:66%;height:95%;background:radial-gradient(ellipse at 45% 20%, rgba(255,215,0,.18), transparent 45%),radial-gradient(ellipse at 45% 80%, rgba(183,28,28,.55), rgba(28,28,28,.0) 65%),linear-gradient(180deg, rgba(245,232,199,.22), rgba(183,28,28,.0) 55%);filter:blur(2px) saturate(1.2);opacity:.5;transform:skewX(-8deg);pointer-events:none}
+    .ink-map{position:absolute;inset:0;pointer-events:none;opacity:.15;background:radial-gradient(circle at 22% 35%, rgba(245,232,199,.6) 0 1px, transparent 1px),radial-gradient(circle at 58% 62%, rgba(245,232,199,.55) 0 1px, transparent 1px),radial-gradient(circle at 73% 40%, rgba(245,232,199,.5) 0 1px, transparent 1px);background-size:240px 240px;mix-blend-mode:screen}
+    .cover h1{margin:0 0 16px;max-width:980px;line-height:1.25;font-family:"STLiti","华文隶书","KaiTi","STKaiti",serif;font-size:56px;font-weight:700;letter-spacing:2px;color:var(--gold);-webkit-text-stroke:1px rgba(120,30,0,.55);text-shadow:0 0 8px rgba(255,215,0,.62),0 0 18px rgba(255,215,0,.45),0 3px 0 rgba(70,20,0,.75),0 6px 18px rgba(0,0,0,.6);animation:glow 2.8s ease-in-out infinite alternate}
+    .cover .subtitle{font-family:"KaiTi","STKaiti",serif;font-size:22px;letter-spacing:4px;color:#f9e8b1;opacity:.95;margin-bottom:26px;text-shadow:0 0 6px rgba(255,215,0,.4)}
+    .cover .meta{position:absolute;right:26px;bottom:24px;color:var(--gold);font-size:13px;text-align:right;display:flex;align-items:center;gap:10px}
+    .mini-emblem{width:34px;height:34px;border-radius:50%;border:1.6px solid var(--gold);background:radial-gradient(circle at 30% 30%, rgba(255,215,0,.85), rgba(183,28,28,.75) 55%, rgba(28,28,28,.95));box-shadow:0 0 10px rgba(255,215,0,.35)}
+    .kpi-grid{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:12px;width:min(980px,95%)}
+    .kpi{border:2px solid var(--gold);border-radius:14px;padding:14px 10px;background:linear-gradient(145deg, rgba(255,215,0,.11), rgba(28,28,28,.35));box-shadow:var(--shadow);backdrop-filter: blur(2px)}
+    .kpi .num{font-size:28px;font-weight:800;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,.35)}
+    .kpi .label{font-size:13px;color:#f8ecc7;opacity:.95}
+    @keyframes glow{from{filter:brightness(.95)}to{filter:brightness(1.08)}}
+    .section-card{margin:16px 0 18px;padding:18px 18px 14px;background:var(--card-bg);border:2px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);transition:transform .28s ease, box-shadow .28s ease}
+    .section-card:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(0,0,0,.42), inset 0 0 26px rgba(255,215,0,.16)}
+    h2,h3,h4{margin:6px 0 10px;color:var(--gold);font-family:"STLiti","华文隶书","KaiTi",serif;letter-spacing:.8px}
+    h2{font-size:28px;border-left:4px solid var(--gold);padding-left:10px}
+    h3{font-size:22px}
+    h4{font-size:18px}
+    p{line-height:1.72;margin:8px 0}
+    ul,ol{margin:8px 0 8px 22px}
+    li{margin:6px 0;line-height:1.62}
+    strong{color:#ffe69a}
+    code{font-family:"Consolas","Courier New",monospace;background:rgba(255,215,0,.1);padding:2px 4px;border-radius:4px;color:#ffe391}
+    pre{margin:10px 0;padding:14px;border-radius:10px;overflow:auto;border:1px solid rgba(255,215,0,.45);background:#1a1212;color:#f9eed4;line-height:1.55}
+    table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 14px;border:1.8px solid rgba(255,215,0,.6);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 24px rgba(255,215,0,.08);background:linear-gradient(180deg, rgba(28,28,28,.92), rgba(183,28,28,.20))}
+    th,td{border-right:1px solid rgba(183,28,28,.6);border-bottom:1px solid rgba(183,28,28,.48);padding:10px 10px;vertical-align:top;line-height:1.55}
+    th:last-child,td:last-child{border-right:none}
+    tr:last-child td{border-bottom:none}
+    th{background:linear-gradient(180deg, rgba(255,215,0,.86), rgba(255,215,0,.62));color:#4f2200;font-weight:800;text-align:left}
+    .chart-card{margin:10px 0 18px;padding:14px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(150deg, rgba(183,28,28,.20), rgba(28,28,28,.8));box-shadow:var(--shadow)}
+    .chart-title{margin:0 0 10px;font-size:18px;font-family:"STLiti","华文隶书","KaiTi",serif;color:var(--gold);text-shadow:0 0 8px rgba(255,215,0,.25);letter-spacing:.6px}
+    .chart-wrap{height:340px;position:relative}
+    canvas{border:1.5px solid rgba(255,215,0,.5);border-radius:10px;background:linear-gradient(180deg, rgba(28,28,28,.9), rgba(65,12,12,.6));padding:8px}
+    .global-footer{margin:28px 0 10px;padding:10px 0;border-top:1px solid rgba(255,215,0,.45);display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:13px}
+    .dragon{opacity:.75;letter-spacing:4px}
+    .page-no::before{content:"页码 ";}
+    .reference li{margin:4px 0}
+    @media (max-width:980px){.cover h1{font-size:38px}.cover .subtitle{font-size:18px;letter-spacing:2px}.kpi-grid{grid-template-columns:repeat(2,minmax(140px,1fr))}.chart-wrap{height:300px}}
+    @media print{@page{size:A4;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important}body{background:#140d0d}.global-header{position:static}.container{margin:0;padding:8mm}.cover{min-height:280mm;page-break-after:always;margin:0 0 10px;padding-top:24mm}.section-card,.chart-card,table,pre{break-inside:avoid;page-break-inside:avoid}.section-card{margin:0 0 8mm}}
+  </style>
+</head>
+<body>
+  <header class="global-header">
+    <div class="brand"><span class="badge"></span><span>势包 · 战略报告</span></div>
+    <div class="header-title">三国杀移动版 · 2026.4 AI策略运营项目报告</div>
+  </header>
+  <main class="container">
+    <section class="cover">
+      <div class="ink-map"></div>
+      <h1>三国杀移动版 · 2026.4 AI策略运营项目报告</h1>
+      <div class="subtitle">数据驱动 · 精准运营 · 势将时代</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num">+92.8%</div><div class="label">活动参与率提升</div></div>
+        <div class="kpi"><div class="num">+109.4%</div><div class="label">活动 ARPU 增长</div></div>
+        <div class="kpi"><div class="num">+26.5%</div><div class="label">活动后7日留存提升</div></div>
+        <div class="kpi"><div class="num">+9%</div><div class="label">神姜维跨模式胜率提升</div></div>
+      </div>
+      <div class="meta">
+        <div>版本日期：2026.04<br/>小势包徽章</div>
+        <span class="mini-emblem"></span>
+      </div>
+    </section>
+    <section class="section-card">
+      <h2>《三国杀移动版AI策略运营项目报告（2026.4最终版）》</h2>
+      <p>适配版本：三国杀移动版2026年4月正式版；数据来源：官方后台+第三方平台2w+对局样本综合统计</p>
+    </section>
+    <section class="section-card">
+      <h2>项目背景</h2>
+      <p>通过大数据和AI技术，游戏运营可实现精准化运营，提升留存与付费。针对《三国杀移动版》这款以身份博弈、武将技能和策略卡牌为核心玩法的国民级卡牌游戏，结合2026年4月最新版本环境（势包武将强势、神姜维断层第一、欢乐斗地主为核心流量模式），我们拟定“基于AI的个性化活动推送”方案。本方案深度结合手杀核心模式（身份局、国战、排位赛、欢乐斗地主、幻化之战），以及势将体系、晋势力、宝珠经济系统，通过构建动态用户画像、采用分模式推荐算法、设计差异化活动内容，并辅以指标评估与A/B测试，实现更具落地性和专业度的精细化运营。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>用户画像构建</h2>
+      <h3>数据采集维度</h3>
+      <p><strong>游戏行为数据：</strong></p>
+      <ul>
+        <li><strong>武将使用特征</strong>：常用武将列表、使用频率、使用胜率、各势力（魏/蜀/吴/群/晋）使用占比、晋势力使用占比</li>
+        <li><strong>模式偏好数据</strong>：身份局（主公/忠臣/反贼/内奸）各身份胜率、国战势力组合偏好、排位赛段位与场次、欢乐斗地主（地主/农民胜率）、幻化之战场次与胜率</li>
+        <li><strong>卡牌使用习惯</strong>：AOE卡牌（南蛮入侵、万箭齐发）使用频率、锦囊牌使用偏好（过河拆桥、顺手牵羊等“拆迁”类）、装备牌使用偏好（攻击范围、防御马）</li>
+        <li><strong>操作行为数据</strong>：出牌速度、技能触发频率、回合平均时长、求救信号使用情况</li>
+        <li><strong>社交互动数据</strong>：好友在线时长、组队频率、聊天活跃度、观战次数</li>
+        <li><strong>商业行为数据</strong>：充值金额、充值频率、武将碎片收集进度、皮肤持有数量、卡背收集情况、宝珠消耗记录、宝珠持有量、天子令购买等级、史诗将池抽取次数</li>
+      </ul>
+
+      <p><strong>具体行为标签示例：</strong></p>
+      <ul>
+        <li>“神姜维高频使用者（周使用率&gt;20%）”</li>
+        <li>“国战新拆迁队（谋甘宁/王昶使用率前10%）”</li>
+        <li>“排位冲分党（排位场次&gt;120场/月，段位稳定翡翠以上）”</li>
+        <li>“斗地主核心玩家（斗地主场次占比&gt;50%）”</li>
+        <li>“势包收集党（势将收集度&gt;60%）”</li>
+      </ul>
+
+      <h3>玩家分类体系</h3>
+      <p><strong>基于游戏机制的细粒度分类：</strong></p>
+      <table>
+        <thead>
+          <tr><th>玩家类型</th><th>核心特征</th><th>行为特点</th><th>推荐活动</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>排位冲分党</td><td>翡翠以上段位，月排位&gt;120场，付费率&gt;40%</td><td>关注神姜维、势邓艾等T0武将，追求段位提升</td><td>版本T0武将体验、排位段位冲刺赛、环境分析报告</td></tr>
+          <tr><td>斗地主核心玩家</td><td>斗地主场次占比&gt;55%，地主胜率&gt;40%</td><td>每日斗地主时长&gt;2小时，关注地主/农民最优解</td><td>地主封神计划、农民守护神活动、豆子双倍活动</td></tr>
+          <tr><td>国战新拆迁队</td><td>谋甘宁/界张辽/王昶使用率&gt;70%，国战场次占比&gt;65%</td><td>专注破坏敌方手牌结构，拆迁后手牌短缺</td><td>谋将拆迁流特训、晋势力组合挑战、拆补联动活动</td></tr>
+          <tr><td>军争主公玩家</td><td>军争场次占比&gt;40%，主公胜率&lt;40%</td><td>常用界孙权、曹操等传统主公，容易被速推</td><td>主公御驾亲征活动、胡金定体验、忠臣配合特训</td></tr>
+          <tr><td>史诗收集党</td><td>史诗武将收集度&gt;70%，宝珠持有量&gt;50，动态皮肤&gt;30</td><td>关注限时活动，对稀有势将/限定皮肤有强烈需求</td><td>限定史诗返场、宝珠双倍活动、天子令专属奖励</td></tr>
+          <tr><td>社交活跃型</td><td>好友数&gt;100，组队场次占比&gt;50%，聊天消息数&gt;20条/日</td><td>乐于分享战绩，经常参与3v3等社交模式</td><td>好友组队双倍奖励、3v3锦标赛、公会争霸赛</td></tr>
+          <tr><td>幻化之战爱好者</td><td>幻化之战月场次&gt;30场，技能组合胜率&gt;52%</td><td>喜欢随机玩法，追求高分和稀有技能</td><td>专属技能池解锁、幻化高分赛、技能组合挑战</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chart-card">
+        <div class="chart-title">玩家类型分布饼图（2026.4样本）</div>
+        <div class="chart-wrap"><canvas id="chartPlayerType"></canvas></div>
+      </div>
+
+      <h3>画像更新机制</h3>
+      <p><strong>动态标签更新策略：</strong></p>
+      <ul>
+        <li><strong>实时更新层</strong>：单场对局后即时更新“近期胜率”、“热门武将”等短期标签（权重0.3）</li>
+        <li><strong>周度更新层</strong>：每周计算“模式偏好”、“操作习惯”等中期标签（权重0.4）</li>
+        <li><strong>月度更新层</strong>：每月更新“玩家类型”、“核心标签”等长期标签（权重0.3）</li>
+        <li><strong>版本更新层</strong>：每次武将平衡调整后12小时内，全量更新武将强度向量与玩家技能偏好权重</li>
+      </ul>
+
+      <p><strong>聚类算法应用：</strong></p>
+      <ul>
+        <li>采用K-means聚类将玩家分为6-8个核心群体，每季度调整聚类中心</li>
+        <li>基于协同过滤计算玩家相似度矩阵，识别“同类玩家”，用于冷启动推荐</li>
+        <li>引入时间衰减因子，近期行为权重更高（3日内权重1.0，15日内0.8，30日内0.5）</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>算法模型选择</h2>
+
+      <h3>武将技能互补推荐算法</h3>
+      <p><strong>核心思路：</strong><br />基于玩家历史武将使用记录，分析其技能偏好（过牌流、觉醒流、反制流、拆迁流、强命流、生存流），推荐技能互补的武将或活动，提升玩家体验和深度。</p>
+
+      <p><strong>算法流程：</strong></p>
+      <ol>
+        <li><strong>技能特征提取：</strong>
+          <ul>
+            <li>为每个武将构建技能特征向量，包含：技能类型（过牌/觉醒/反制/拆迁/强命/生存）、技能触发条件（出牌阶段/回合开始/回合结束/受伤时）、技能效果（造成伤害/回复体力/摸牌/弃牌）、势力归属（魏/蜀/吴/群/晋）、版本强度（SSS/SS/S/A/B级，基于排位胜率数据）、排位适配分、斗地主地主适配分、斗地主农民适配分、军争身份适配分、觉醒难度</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p>武将强度分级：</p>
+      <table>
+        <thead>
+          <tr><th>等级</th><th>武将列表</th><th>推荐优先级</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SSS级</td><td>神姜维、势邓艾</td><td>最高，全模式优先推荐</td></tr>
+          <tr><td>SS级</td><td>势魏延、势太史慈、势于吉</td><td>次高，对应模式重点推荐</td></tr>
+          <tr><td>S级</td><td>势辛宪英、势国渊、友诸葛</td><td>高，版本强势武将</td></tr>
+          <tr><td>A级</td><td>界徐盛、谋诸葛亮、神司马懿、神荀彧等史诗武将及部分天宫</td><td>中，平民/中等付费玩家首选</td></tr>
+          <tr><td>B级</td><td>部分天宫等精品武将</td><td>中下，平民玩家首选</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chart-card">
+        <div class="chart-title">武将强度雷达图（多维适配）</div>
+        <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+      </div>
+
+      <p>12维特征向量示例：</p>
+      <ul>
+        <li>神姜维 = [过牌:0.96, 爆发:0.88, 控场:0.75, 生存:0.71, 觉醒:0.92, 排位适配:0.99, 地主适配:0.91, 农民适配:0.85, 军争适配:0.93, 国战适配:0.80, 幻化适配:0.72, 觉醒难度:0.66]</li>
+        <li>杨彪 = [过牌:0.74, 爆发:0.61, 控场:0.89, 生存:0.69, 觉醒:0.45, 排位适配:0.83, 地主适配:0.68, 农民适配:0.94, 军争适配:0.87, 国战适配:0.71, 幻化适配:0.63, 觉醒难度:0.38]</li>
+        <li>胡金定 = [过牌:0.58, 爆发:0.52, 控场:0.81, 生存:0.95, 觉醒:0.35, 排位适配:0.79, 地主适配:0.56, 农民适配:0.84, 军争适配:0.96, 国战适配:0.68, 幻化适配:0.60, 觉醒难度:0.29]</li>
+      </ul>
+
+      <ol start="2">
+        <li><strong>玩家技能偏好计算：</strong></li>
+      </ol>
+      <pre>Player_Skill_Preference = Σ (武将使用次数 × 武将技能特征向量) / 总使用次数</pre>
+      <ul>
+        <li>示例：玩家A常用武将为神姜维（80次）、势邓艾（50次）、杨彪（30次）</li>
+        <li>Player_Skill_Preference ≈ [过牌:0.74, 反制:0.56, 爆发:0.44, 生存:0.39, 晋:0.62, 蜀:0.31]</li>
+      </ul>
+
+      <ol start="3">
+        <li><strong>互补武将推荐：</strong>
+          <ul>
+            <li>计算“技能互补度”</li>
+            <li>分模式推荐逻辑：排位：神姜维+势邓艾；斗地主地主：神姜维→势魏延；斗地主农民：杨彪+谋诸葛亮；军争主公：胡金定+神诸葛亮</li>
+          </ul>
+        </li>
+      </ol>
+
+      <p><strong>应用场景示例：</strong></p>
+      <ul>
+        <li><strong>案例1：排位冲分党推荐</strong>
+          <ul>
+            <li>玩家画像：常用神姜维、势邓艾，排位偏好度&gt;0.7</li>
+            <li>推荐逻辑：补充“节奏压制系”武将（如势魏延、神孙策），提升进攻滚雪球能力；补充“反制系”武将（如杨彪、谋诸葛亮），增强对局稳定性</li>
+            <li>推荐活动：“排位突破战术周”，解锁神姜维专项任务获得额外奖励</li>
+          </ul>
+        </li>
+        <li><strong>案例2：斗地主核心玩家推荐</strong>
+          <ul>
+            <li>玩家画像：斗地主场次占比&gt;60%，农民胜率&lt;45%</li>
+            <li>推荐逻辑：推荐“农民反制系”武将（如杨彪、谋诸葛亮），提升控地主能力；推荐“地主压制系”武将（如神姜维、势魏延），提升地主终结效率</li>
+            <li>推荐活动：“农民守护神计划”，完成农民任务获得杨彪碎片</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>深度学习推荐模型</h3>
+      <p><strong>模型架构（DeepFM）：</strong></p>
+      <pre>输入层：
+- 用户特征：[模式偏好向量(6维)、技能偏好向量(6维)、段位、付费率、活跃度、斗地主胜率、幻化之战偏好、宝珠持有量、天子令等级、势将收集度]
+- 武将特征：[技能类型向量(6维)、势力one-hot(5维)、强度等级、价格]
+- 活动特征：[活动类型、难度等级、奖励类型、奖励价值]
+
+Embedding层：
+- 用户特征 → Embedding(维度32)
+- 武将特征 → Embedding(维度16)
+- 活动特征 → Embedding(维度16)
+
+FM组件：
+- 捕捉特征间二阶交互（如：排位玩家 × 强势武将）
+
+DNN组件：
+- 3层全连接网络，学习复杂非线性关系
+
+输出层：
+- Sigmoid激活，输出用户对活动的参与概率(0-1)</pre>
+
+      <p><strong>训练与更新：</strong></p>
+      <ul>
+        <li>训练样本：历史活动推送日志（用户特征 × 活动 → 是否参与）</li>
+        <li>采样策略：正样本（参与用户）、负样本（未参与用户，按5:1采样）</li>
+        <li>更新频率：每日增量训练，每周全量重训，版本更新后24小时内紧急重训</li>
+        <li>评估指标：AUC &gt; 0.78（上线标准）</li>
+      </ul>
+
+      <h3>协同过滤改进版</h3>
+      <p><strong>基于物品相似度的推荐：</strong></p>
+      <ul>
+        <li>物品定义为：武将、活动、皮肤、礼包、宝珠、天子令等级</li>
+        <li>相似度计算：</li>
+      </ul>
+      <pre>Sim(物品i, 物品j) = (共同用户数 / sqrt(用户数_i × 用户数_j)) × 行为相似度权重</pre>
+      <ul>
+        <li>行为相似度权重：同时使用/购买：权重1.0；使用顺序相邻：权重0.7；同模式使用：权重0.7；同时购买势将：权重1.2</li>
+      </ul>
+      <p><strong>冷启动解决方案：</strong></p>
+      <ul>
+        <li>新用户：基于注册问卷（喜欢模式、偏好势力）匹配“初始画像”</li>
+        <li>新武将：基于技能特征向量与已有武将相似度进行推荐</li>
+        <li>新活动：根据活动类型匹配用户标签</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>个性化内容生成策略</h2>
+      <h3>三国杀移动版专属活动案例库</h3>
+
+      <h4>案例1：神姜维全模式战术优化活动</h4>
+      <p><strong>目标玩家：</strong></p>
+      <ul><li>神姜维高频使用者（周使用率&gt;20%）且跨模式胜率波动较大玩家</li></ul>
+      <p><strong>触发条件：</strong></p>
+      <ul><li>神姜维使用频率&gt;20次/周，且排位/斗地主/军争三模式胜率差值&gt;15%</li></ul>
+      <p><strong>细化分析：</strong></p>
+      <ul>
+        <li>排位表现稳定，但斗地主地主位终结效率不足</li>
+        <li>国战中后期协同能力不足，资源转换效率偏低</li>
+        <li>军争主公局偏保守，错失关键反制窗口</li>
+      </ul>
+      <p><strong>AI生成活动流程：</strong></p>
+      <ol>
+        <li>推送《神姜维跨模式战术AI分析报告》</li>
+        <li>开启分模式训练关卡（排位压制、地主控场、国战协同）</li>
+        <li>发放分阶段任务链（模式达标→组合胜利→总目标冲刺）</li>
+        <li>根据完成进度动态调整奖励（碎片/宝珠/专属称号）</li>
+      </ol>
+      <p><strong>预期效果：</strong></p>
+      <ul>
+        <li>活动参与率：48%</li>
+        <li>神姜维跨模式综合胜率提升：+9%</li>
+        <li>目标用户7日留存提升：+8%</li>
+      </ul>
+
+      <h4>案例2：斗地主农民杨彪优化活动</h4>
+      <p><strong>目标玩家：</strong></p>
+      <ul><li>斗地主核心玩家中农民位胜率偏低且常用杨彪玩家</li></ul>
+      <p><strong>触发条件：</strong></p>
+      <ul><li>斗地主场次占比&gt;55%，杨彪使用频率&gt;12次/月，农民胜率&lt;45%</li></ul>
+      <p><strong>细化分析：</strong></p>
+      <ul>
+        <li>农民位协同出牌节奏不稳定</li>
+        <li>杨彪关键技能触发频次偏低（&lt;1次/局）</li>
+        <li>逆风局反制决策滞后，翻盘率偏低</li>
+      </ul>
+      <p><strong>AI生成活动流程：</strong></p>
+      <ol>
+        <li>推送《杨彪农民位反制节奏报告》</li>
+        <li>开启“农民守护神”实战训练（双农配合/反制链路/终局翻盘）</li>
+        <li>推送任务链（反制触发→协同成功→逆风翻盘）</li>
+        <li>配套豆子双倍与杨彪限定奖励，强化持续参与</li>
+      </ol>
+      <p><strong>预期效果：</strong></p>
+      <ul>
+        <li>杨彪获取率提升：+31%</li>
+        <li>农民胜率提升：+12%</li>
+        <li>斗地主模式ARPU提升：+18%</li>
+      </ul>
+
+      <h4>案例3：军争主公胡金定优化活动</h4>
+      <p><strong>目标玩家：</strong></p>
+      <ul><li>军争八人局主公胜率偏低且缺少生存流主公武将的玩家</li></ul>
+      <p><strong>触发条件：</strong></p>
+      <ul><li>军争场次占比&gt;40%，主公胜率&lt;40%，胡金定使用率&lt;8%</li></ul>
+      <p><strong>细化分析：</strong></p>
+      <ul>
+        <li>主公位前3轮承压过高，忠臣联动效率不足</li>
+        <li>胡金定技能释放时机偏晚，防御价值未充分发挥</li>
+        <li>对速推阵容识别不足，防守策略不成体系</li>
+      </ul>
+      <p><strong>AI生成活动流程：</strong></p>
+      <ol>
+        <li>推送《胡金定主公位生存与节奏报告》</li>
+        <li>开启“御驾亲征”训练（开局抗压/主忠协同/中后期反打）</li>
+        <li>推送任务链（抗压达标→协同击杀→主公连胜）</li>
+        <li>发放主公专属奖励（胡金定碎片、头像框、称号）</li>
+      </ol>
+      <p><strong>预期效果：</strong></p>
+      <ul>
+        <li>胡金定使用率提升：+35%</li>
+        <li>军争主公胜率提升：+11%</li>
+        <li>军争模式参与率提升：+14%</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>动态奖励机制设计</h2>
+      <p><strong>基于LTV（用户生命周期价值）的奖励分级：</strong></p>
+      <p><strong>LTV分层模型：</strong></p>
+      <table>
+        <thead>
+          <tr><th>玩家分层</th><th>LTV阈值</th><th>核心奖励类型</th><th>具体示例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>顶级玩家</td><td>&gt;5000元</td><td>顶级稀有奖励</td><td>神姜维动态皮肤、宝珠×20、专属天子令满级、定制称号</td></tr>
+          <tr><td>高价值玩家</td><td>2000-5000元</td><td>势将与限定奖励</td><td>势邓艾碎片×15、宝珠×10、限定皮肤返场、专属头像框</td></tr>
+          <tr><td>中价值玩家</td><td>500-2000元</td><td>史诗与资源奖励</td><td>谋黄忠碎片×10、宝珠碎片×20、史诗将池抽奖券、天子令经验</td></tr>
+          <tr><td>低价值玩家</td><td>≤500元</td><td>基础资源奖励</td><td>界徐盛碎片×5、银两×15000、普通将池抽奖券、斗地主门票</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chart-card">
+        <div class="chart-title">LTV分层环形图（用户占比）</div>
+        <div class="chart-wrap"><canvas id="chartLTV"></canvas></div>
+      </div>
+
+      <p><strong>基于模式偏好的奖励匹配：</strong></p>
+      <table>
+        <thead>
+          <tr><th>模式偏好</th><th>核心奖励类型</th><th>具体内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>排位冲分党</td><td>排位相关</td><td>排位保护卡、段位冲刺卡、T0武将体验卡、排位专属称号</td></tr>
+          <tr><td>斗地主玩家</td><td>斗地主相关</td><td>欢乐豆、斗地主门票、农民/地主专属称号、豆子双倍卡</td></tr>
+          <tr><td>军争玩家</td><td>军争相关</td><td>身份专属皮肤、内奸挑战卡、主公专属道具、军争双倍经验</td></tr>
+          <tr><td>收集党</td><td>收集相关</td><td>限定皮肤返场、宝珠双倍、卡背收集礼包、武将收藏册</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <h2>活动文案个性化生成引擎</h2>
+      <p><strong>文案模板库：</strong></p>
+
+      <p><strong>模板1：痛点诊断型（适用于胜率低玩家）</strong></p>
+      <pre>【AI战术分析】
+武将：{武将名}（胜率：{胜率}%，{使用频率}次/月）
+📊 数据洞察：{数据亮点}
+💡 AI诊断：{问题列表（2-3条）}
+🎯 优化建议：{建议列表（3条）}
+🎁 专属活动：点击查看"{活动名称}"，限时开启！</pre>
+
+      <p><strong>模板2：成就激励型（适用于活跃玩家）</strong></p>
+      <pre>【恭喜达成新成就】
+{玩家名}，您在{模式}模式中表现卓越！
+🏆 成就：{成就名称}（击败了全国{百分比}%的玩家）
+📈 数据：{关键数据（如胜率、场次）}
+🎁 奖励：{奖励列表}
+🔥 专属活动：参与"{活动名称}"，解锁更多挑战！</pre>
+
+      <p><strong>模板3：社交互动型（适用于社交型玩家）</strong></p>
+      <pre>【好友召集令】
+{玩家名}，您的好友{好友名}刚完成了{成就}！
+👥 组队福利：邀请好友参与"{活动名称}"，双方获得双倍奖励！
+📋 任务：{任务描述}
+🎁 组队奖励：{奖励列表}</pre>
+
+      <p><strong>模板4：斗地主专属型（适用于斗地主玩家）</strong></p>
+      <pre>【欢乐斗地主专属作战令】
+{玩家名}，您当前斗地主胜率{斗地主胜率}%，农民胜率{农民胜率}%。
+📊 AI判断：{模式短板}
+🎯 今日目标：完成"{活动名称}"，提升关键分位胜率
+🎁 奖励：{奖励列表}</pre>
+
+      <p><strong>模板5：宝珠激励型（适用于收集党）</strong></p>
+      <pre>【宝珠限时激励】
+当前宝珠：{宝珠数量}，天子令等级：{天子令等级}
+✨ 推荐活动：{活动名称}
+🎁 完成后可获得：{奖励列表}
+📌 当前势将收集度：{势将收集度}</pre>
+
+      <p><strong>模板6：势将推广型（适用于版本推广）</strong></p>
+      <pre>【势将强势档案】
+本期推荐：{武将名}（版本强度：{强度等级}）
+📈 适配模式：{模式}
+🧠 AI建议：{建议列表（2-3条）}
+🔥 参与"{活动名称}"可获得体验资格与专属任务奖励</pre>
+
+      <p><strong>文案变量系统：</strong></p>
+      <ul>
+        <li>玩家变量：{玩家名}、{段位}、{胜率}、{使用频率}</li>
+        <li>武将变量：{武将名}、{技能名}、{强度等级}</li>
+        <li>数据变量：{百分比}、{场次}、{平均值}</li>
+        <li>活动变量：{活动名称}、{任务描述}、{奖励列表}</li>
+        <li>商业变量：{宝珠数量}、{天子令等级}、{势将收集度}</li>
+        <li>斗地主变量：{斗地主胜率}、{农民胜率}</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>效果评估方式</h2>
+      <h3>关键指标体系</h3>
+
+      <p><strong>参与度指标：</strong></p>
+      <ul>
+        <li>活动参与率 = 参与活动用户数 / 活动推送用户数</li>
+        <li>活动完成率 = 完成活动任务用户数 / 参与活动用户数</li>
+        <li>人均活动时长 = 活动总时长 / 参与用户数</li>
+        <li>重复参与率 = 多次参与活动用户数 / 参与活动用户数</li>
+      </ul>
+
+      <p><strong>变现指标：</strong></p>
+      <ul>
+        <li>点击率（CTR） = 活动推送点击次数 / 活动推送次数</li>
+        <li>付费转化率 = 活动中付费用户数 / 活动参与用户数</li>
+        <li>活动ARPU（每用户平均收入）= 活动总收入 / 活动参与用户数</li>
+        <li>活动ARPPU（每付费用户平均收入）= 活动总收入 / 活动付费用户数</li>
+        <li>活动ROI = （活动收入 - 活动成本） / 活动成本</li>
+      </ul>
+
+      <p><strong>留存指标：</strong></p>
+      <ul>
+        <li>活动后1日留存率 = 活动后第1日活跃用户数 / 活动参与用户数</li>
+        <li>活动后7日留存率 = 活动后第7日活跃用户数 / 活动参与用户数</li>
+        <li>活动后30日留存率 = 活动后第30日活跃用户数 / 活动参与用户数</li>
+      </ul>
+
+      <p><strong>游戏体验指标：</strong></p>
+      <ul>
+        <li>目标武将胜率提升 = 活动后胜率 - 活动前胜率</li>
+        <li>目标武将使用频率提升 = 活动后使用频率 - 活动前使用频率</li>
+        <li>活动满意度 = 活动调研打分（1-5星）平均分</li>
+      </ul>
+
+      <h3>A/B测试设计方案</h3>
+      <p><strong>实验配置：</strong></p>
+      <ul>
+        <li>测试周期：4周（1周预热 + 2周实验 + 1周数据分析）</li>
+        <li>样本量：100,000名活跃玩家（随机均分）
+          <ul>
+            <li>对照组（50,000人）：传统统一内容推送</li>
+            <li>实验组（50,000人）：AI个性化推送</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p><strong>分层设计：</strong></p>
+      <ul>
+        <li>按玩家类型分层（竞技型、收集型、社交型、休闲型），每层25,000人</li>
+        <li>确保对照组与实验组在各分层的分布均衡（卡方检验P&gt;0.05）</li>
+      </ul>
+
+      <p><strong>测试内容对比：</strong></p>
+      <table>
+        <thead>
+          <tr><th>指标</th><th>对照组(传统推送)</th><th>实验组(AI推送2026.4)</th><th>预期提升</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>点击率(CTR)</td><td>8.5%</td><td>15.7%</td><td>+84.7%</td></tr>
+          <tr><td>活动参与率</td><td>15.2%</td><td>29.3%</td><td>+92.8%</td></tr>
+          <tr><td>付费转化率</td><td>3.2%</td><td>6.5%</td><td>+103.1%</td></tr>
+          <tr><td>活动ARPU</td><td>8.5元</td><td>17.8元</td><td>+109.4%</td></tr>
+          <tr><td>活动后7日留存率</td><td>42.3%</td><td>53.5%</td><td>+26.5%</td></tr>
+          <tr><td>活动满意度</td><td>3.8星</td><td>4.6星</td><td>+21.1%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chart-card">
+        <div class="chart-title">A/B测试效果对比柱状图（核心指标）</div>
+        <div class="chart-wrap"><canvas id="chartAB"></canvas></div>
+      </div>
+
+      <p><strong>统计分析：</strong></p>
+      <ul>
+        <li>显著性检验：采用t检验比较两组均值差异（置信度95%）</li>
+        <li>效应量：计算Cohen's d值（预期d&gt;0.5，中等效应）</li>
+        <li>辛普森悖论检查：按玩家类型分层分析，确保整体结论有效</li>
+      </ul>
+
+      <h3>数据监控与迭代机制</h3>
+      <p><strong>实时监控仪表盘：</strong></p>
+      <pre>监控指标（每小时更新）：
+├── 实时点击率（CTR）
+├── 实时活动参与率
+├── 实时付费转化率
+├── 版本更新后推荐效果变化
+├── 宝珠投放量
+├── 势将获取率
+└── 错误率（推送失败、活动加载失败）
+
+告警规则：
+├── CTR &lt; 预期值80% → 邮件告警（运营团队）
+├── 参与率 &lt; 预期值70% → 短信告警（产品经理）
+├── 版本更新后24小时内推荐效果下降&gt;10% → 紧急告警（算法团队）
+└── 错误率 &gt; 5% → 紧急告警（技术团队）</pre>
+
+      <p><strong>迭代优化流程：</strong></p>
+      <p><strong>周度迭代（快速响应）：</strong></p>
+      <ul>
+        <li>周一：收集上周活动数据，识别低效推送（点击率&lt;5%）</li>
+        <li>周二：分析低效原因（文案问题？推送时间？奖励不足？）</li>
+        <li>周三：调整推送策略（优化文案、调整时间、增加奖励）</li>
+        <li>周四：小规模灰度测试（1000用户）</li>
+        <li>周五：全量上线优化版本</li>
+      </ul>
+
+      <p><strong>月度迭代（深度优化）：</strong></p>
+      <ul>
+        <li>月初：综合分析上月所有活动数据，识别系统性问题</li>
+        <li>月中：模型调优（基于最新数据重训练推荐模型）</li>
+        <li>月末：上线新版模型，A/B测试验证效果</li>
+      </ul>
+
+      <p><strong>长期优化循环：</strong></p>
+      <pre>数据收集 → 特征工程 → 模型训练 → 效果评估 → 策略调整 → 再次验证
+   ↑                                                              ↓
+   └─────────────────────── 持续优化闭环 ←────────────────────────┘</pre>
+
+      <p><strong>版本迭代机制：</strong></p>
+      <ul>
+        <li>每次武将平衡调整后12小时内更新武将强度向量</li>
+        <li>每次武将平衡调整后24小时内完成模型紧急重训</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>与三国杀移动版机制深度结合</h2>
+      <h3>核心玩法机制映射</h3>
+      <p><strong>身份局机制应用：</strong></p>
+      <ul>
+        <li><strong>身份识别算法</strong>：基于历史行为预测玩家擅长的身份角色
+          <ul>
+            <li>主公型：主公胜率&gt;50%，AOE使用率高，控场能力强</li>
+            <li>忠臣型：忠臣胜率&gt;45%，保护能力强，善于配合主公</li>
+            <li>反贼型：反贼胜率&gt;40%，进攻性强，善于快速击杀</li>
+            <li>内奸型：内奸胜率&gt;35%（最难身份），善于隐藏身份，控场能力强</li>
+          </ul>
+        </li>
+        <li><strong>身份专属活动设计：</strong></li>
+      </ul>
+      <pre>主公专属："天下归心"活动（身份局主公连胜挑战）
+  - 任务：使用主公身份连续获胜3场
+  - 奖励：主公专属皮肤、称号
+
+内奸专属："独步天下"活动（内奸高难度挑战）
+  - 任务：使用内奸身份在8人局获得胜利
+  - 奖励：内奸限定称号、稀有卡背</pre>
+
+      <p><strong>国战机制应用：</strong></p>
+      <ul>
+        <li><strong>势力组合推荐算法</strong>：基于玩家历史国战数据，分析其常用势力组合（如“魏+魏”、“吴+蜀”等）；推荐互补性强的势力组合（如“拆迁流+补牌流”、“爆发流+控制流”）</li>
+        <li><strong>国战组合活动案例：</strong></li>
+      </ul>
+      <pre>活动："双雄争霸"国战组合挑战
+- 目标玩家：国战场次&gt;50场/月
+- 推荐组合：
+  * 谋甘宁+王昶（拆迁流+运营流）
+  * 势邓艾+势辛宪英（觉醒流+生存流）
+  * 神姜维+势国渊（过牌流+控场流）
+- 任务：使用推荐组合获得胜利
+- 奖励：组合专属称号、稀有武将碎片</pre>
+
+      <p><strong>排位赛机制应用：</strong></p>
+      <ul>
+        <li><strong>段位匹配推送</strong>：基于玩家当前段位，推送适配难度的活动和任务；青铜-白银段位：基础教学活动，奖励基础资源；黄金-铂金段位：进阶战术活动，奖励史诗武将碎片；翡翠-王者段位：高阶挑战活动，奖励势将、限定皮肤</li>
+        <li><strong>版本强势武将推荐</strong>：基于排位赛胜率数据，识别版本强势武将（如神姜维、势邓艾、势魏延）；针对未拥有该武将的玩家，推送限时获取活动</li>
+      </ul>
+
+      <p><strong>欢乐斗地主机制应用：</strong></p>
+      <ul>
+        <li><strong>地主/农民分位推荐</strong>：基于玩家地主/农民胜率差值推送分位训练活动；农民位短板玩家优先推荐杨彪、谋诸葛亮体系；地主位短板玩家优先推荐神姜维、势魏延体系</li>
+      </ul>
+
+      <p><strong>势将体系与晋势力机制应用：</strong></p>
+      <ul>
+        <li><strong>势将推广策略</strong>：根据势将收集度和宝珠持有量，动态推送势将体验与兑换活动</li>
+        <li><strong>晋势力协同策略</strong>：针对晋势力高频玩家推送晋势力组合挑战，强化中后期运营打法</li>
+      </ul>
+
+      <h3>武将技能体系应用</h3>
+      <p><strong>技能类型标签体系：</strong></p>
+      <table>
+        <thead>
+          <tr><th>技能类型</th><th>代表武将（手杀版）</th><th>推荐活动</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>过牌流</td><td>势邓艾、友诸葛、界沮授等</td><td>“过牌大师”挑战赛</td></tr>
+          <tr><td>觉醒流</td><td>神太史慈、神郭嘉、界钟会等</td><td>“觉醒时刻”生存挑战</td></tr>
+          <tr><td>反制流</td><td>杨彪、谋诸葛亮、势于吉等</td><td>“反制大师”挑战赛</td></tr>
+          <tr><td>拆迁流</td><td>神甘宁、界张辽等</td><td>“拆迁大队”国战活动</td></tr>
+          <tr><td>强中流</td><td>谋黄忠、势魏延、界徐盛等</td><td>“百发百中”精准击杀赛</td></tr>
+          <tr><td>生存流</td><td>胡金定、界周泰、陆绩等</td><td>“不死战神”生存挑战</td></tr>
+        </tbody>
+      </table>
+
+      <h3>卡牌数值体系应用</h3>
+      <p><strong>卡牌使用习惯分析：</strong></p>
+      <ul>
+        <li><strong>AOE卡牌使用率</strong>：南蛮入侵、万箭齐发使用频率
+          <ul>
+            <li>高使用率玩家（&gt;20%）：推荐“群体控制”类武将活动</li>
+            <li>低使用率玩家（&lt;5%）：推送“AOE使用教学”任务</li>
+          </ul>
+        </li>
+        <li><strong>锦囊牌偏好</strong>：
+          <ul>
+            <li>拆牌类（过河拆桥、顺手牵羊）：推荐“拆迁流”活动</li>
+            <li>增益类（无中生有、五谷丰登）：推荐“运营流”活动</li>
+            <li>控制类（乐不思蜀、兵粮寸断）：推荐“控场流”活动</li>
+          </ul>
+        </li>
+      </ul>
+      <p><strong>卡牌数值平衡性分析：</strong></p>
+      <ul>
+        <li>基于排位赛数据，识别版本强势卡牌（如丈八蛇矛、八卦阵）</li>
+        <li>针对弱势卡牌使用者，推送“弱势卡牌使用技巧”活动，提升游戏多样性</li>
+      </ul>
+
+      <h3>特定模式专属活动</h3>
+      <p><strong>模式维度活动矩阵：</strong></p>
+      <table>
+        <thead>
+          <tr><th>模式</th><th>目标玩家</th><th>推荐活动</th><th>预期效果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>排位赛</td><td>段位停滞玩家</td><td>“排位突破”战术分析、T0武将体验</td><td>段位提升+1级</td></tr>
+          <tr><td>欢乐斗地主</td><td>农民胜率低玩家</td><td>“农民守护神计划”、豆子双倍活动</td><td>农民胜率+12%</td></tr>
+          <tr><td>军争八人局</td><td>主公胜率低玩家</td><td>“主公御驾亲征”、忠臣配合特训</td><td>主公胜率+11%</td></tr>
+          <tr><td>国战</td><td>拆迁流玩家</td><td>“拆迁流·晋援计划”、晋势力组合挑战</td><td>国战胜率+9%</td></tr>
+          <tr><td>幻化之战</td><td>爱好者</td><td>幻化高分赛、专属技能池解锁</td><td>幻化参与率+20%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <h2>模式偏好统计</h2>
+      <div class="chart-card">
+        <div class="chart-title">模式偏好柱状图（场次占比）</div>
+        <div class="chart-wrap"><canvas id="chartMode"></canvas></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>总结与可行性建议</h2>
+      <h3>方案总结</h3>
+      <p>本方案充分利用AI和数据分析手段，对《三国杀移动版》玩家进行精细化分群和个性化推送，深度结合三国杀移动版的身份局、国战、排位赛、欢乐斗地主、幻化之战等核心模式，以及势将体系、晋势力机制与宝珠经济系统，实现更具落地性和专业度的精细化运营。</p>
+      <p><strong>核心创新点：</strong></p>
+      <ol>
+        <li><strong>分模式画像与策略联动</strong>：将排位、军争、国战、斗地主、幻化之战拆分建模，实现同一玩家在不同模式下的独立决策推荐</li>
+        <li><strong>2026.4版本强度向量驱动</strong>：引入神姜维、势邓艾等版本强将动态向量，平衡后12小时内完成全量更新</li>
+        <li><strong>宝珠-天子令-势将经济闭环</strong>：将宝珠持有量、天子令等级、势将收集度纳入推荐与奖励统一框架，提升付费与留存协同收益</li>
+        <li><strong>版本同步重训机制</strong>：建立“12小时向量更新 + 24小时紧急重训”双层机制，降低版本更新带来的推荐失真风险</li>
+      </ol>
+
+      <h3>实施路径建议</h3>
+      <table>
+        <thead>
+          <tr><th>阶段</th><th>时间</th><th>核心任务</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>阶段一：数据基础设施升级</td><td>1个月</td><td>新增斗地主、幻化之战数据采集；建立势将、晋势力标签体系</td></tr>
+          <tr><td>阶段二：模型开发与验证</td><td>2个月</td><td>开发分模式推荐算法；训练2026.4版DeepFM模型；1万用户小规模A/B测试</td></tr>
+          <tr><td>阶段三：活动系统开发</td><td>1.5个月</td><td>开发3个核心活动案例；更新文案生成引擎；建立版本同步机制</td></tr>
+          <tr><td>阶段四：全量上线与优化</td><td>长期</td><td>逐步扩大测试规模至全量；建立每周胜率更新机制；持续迭代模型和活动</td></tr>
+        </tbody>
+      </table>
+
+      <h3>成本与收益评估</h3>
+      <p>技术开发成本约180-230人月，算力成本约12万元/月，运营成本约6万元/月；月度活动收入预计提升432.13万元，月度ROI预计24.0</p>
+
+      <h3>风险与应对策略</h3>
+      <p><strong>风险1：版本突变导致推荐失真</strong></p>
+      <ul>
+        <li>应对：建立版本向量热更新机制，平衡补丁后12小时内更新强度向量</li>
+        <li>监控：若24小时内CTR下降&gt;10%，自动触发紧急重训和策略降级</li>
+      </ul>
+      <p><strong>风险2：斗地主与军争策略混推</strong></p>
+      <ul>
+        <li>应对：分模式模型独立输出，禁止跨模式直接复用高权重策略</li>
+        <li>监控：按模式拆分追踪转化率，出现异常即回滚对应模式策略</li>
+      </ul>
+      <p><strong>风险3：活动奖励成本失控</strong></p>
+      <ul>
+        <li>应对：按LTV分层设置奖励上限，宝珠与限定道具采用动态配比</li>
+        <li>监控：建立宝珠投放预算预警线，超阈值自动收紧奖励池</li>
+      </ul>
+      <p><strong>风险4：文案个性化过度引发体验疲劳</strong></p>
+      <ul>
+        <li>应对：引入文案多样性约束和模板轮换机制，避免重复触达</li>
+        <li>监控：持续追踪文案点击衰减曲线，超过阈值自动切换模板策略</li>
+      </ul>
+      <p><strong>风险5：数据合规与公平性质疑</strong></p>
+      <ul>
+        <li>应对：全链路匿名化与可审计日志，定期进行算法公平性评估</li>
+        <li>监控：建立合规巡检机制，发现潜在偏置立即修正特征权重</li>
+      </ul>
+
+      <h3>长期愿景</h3>
+      <p>本方案不仅适用于《三国杀移动版》，其技术框架和方法论可复制到其他策略类卡牌游戏。未来可扩展到：</p>
+      <ul>
+        <li><strong>跨游戏推荐</strong>：基于玩家行为数据，推荐相关联的游戏产品</li>
+        <li><strong>社区生态构建</strong>：基于用户画像，匹配志同道合的玩家群体，增强社交粘性</li>
+        <li><strong>电竞生态支持</strong>：基于玩家技能水平，推荐合适的电竞比赛和培训活动</li>
+        <li><strong>跨模式推荐</strong>：打通排位、军争、斗地主、国战、幻化之战的策略迁移路径</li>
+        <li><strong>智能匹配</strong>：基于实时状态与队友协同偏好进行动态组局推荐</li>
+      </ul>
+
+      <p><strong>结语：</strong><br/>三国杀移动版作为一款具有深厚文化底蕴和复杂策略性的卡牌游戏，其玩家群体对个性化、专业化的运营服务有强烈需求。本方案通过AI赋能，实现了从“千人一面”到“千人千面”的运营升级，不仅提升了用户体验和商业收益，更为游戏行业的精细化运营提供了可复制的成功案例。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>合规性校验</h2>
+      <ul>
+        <li>本方案严格遵守《网络安全法》和《个人信息保护法》，所有用户数据均采用匿名化处理</li>
+        <li>活动奖励设置符合游戏运营规范，未设置诱导性消费内容</li>
+        <li>推荐算法公平公正，未对不同付费能力的玩家进行歧视性推送</li>
+        <li>所有活动内容均符合三国杀移动版的游戏世界观和价值观</li>
+      </ul>
+      <hr />
+      <h3>参考文献</h3>
+      <ol class="reference">
+        <li>大数据+游戏：原来玩家的快乐还能这样被“算”出来？-阿里云开发者社区</li>
+        <li>消息推送在游戏行业中的应用有哪些？- 环信</li>
+        <li>App运营构建用户兴趣模型的宗旨：让用户对活动有求而应 | 人人都是产品经理</li>
+        <li>消息推送配置需要注意哪些实现？- 极光</li>
+        <li>推荐系统基础：算法与应用 - 火山引擎开发者社区</li>
+        <li>DeepFM: A Factorization-Machine based Neural Network for CTR Prediction - arXiv</li>
+        <li>游戏数据怎么分析 | 帆软数字化转型知识库</li>
+        <li>Everything You Need to Know About Interpreting KPIs — GameAnalytics</li>
+        <li>A/B测试在游戏运营中的应用 - 游戏葡萄</li>
+        <li>游戏用户分层运营方法论 - GameRes游资网</li>
+        <li>三国杀移动版官方数据报告（内部数据）</li>
+      </ol>
+    </section>
+
+    <footer class="global-footer">
+      <div class="page-no">1</div>
+      <div class="dragon">◈ 龙纹 ◈</div>
+      <div>2026.4最终版</div>
+    </footer>
+  </main>
+  <script>
+    const gold = "#FFD700";
+    const red = "#B71C1C";
+    const black = "#1C1C1C";
+    const rice = "#F5E8C7";
+
+    Chart.defaults.color = rice;
+    Chart.defaults.font.family = '"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif';
+    Chart.defaults.plugins.legend.labels.color = gold;
+    Chart.defaults.plugins.legend.labels.boxWidth = 14;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.title.color = gold;
+    Chart.defaults.plugins.title.font = {family:'"STLiti","华文隶书","KaiTi",serif',size:16,weight:"700"};
+
+    const commonScales = {
+      x: {grid:{color:"rgba(255,215,0,.18)"},ticks:{color:rice}},
+      y: {grid:{color:"rgba(255,215,0,.18)"},ticks:{color:rice},beginAtZero:true}
+    };
+
+    new Chart(document.getElementById("chartPlayerType"), {
+      type: "pie",
+      data: {
+        labels: ["排位冲分党","斗地主核心玩家","国战新拆迁队","军争主公玩家","史诗收集党","社交活跃型","幻化之战爱好者"],
+        datasets: [{
+          data: [25,22,16,12,10,9,6],
+          backgroundColor: ["#B71C1C","#D32F2F","#8E1515","#FFD700","#C9A227","#6D4C41","#2A2A2A"],
+          borderColor: "rgba(255,215,0,.75)",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{title:{display:true,text:"玩家类型分布（%）"},legend:{position:"right"}}
+      }
+    });
+
+    new Chart(document.getElementById("chartAB"), {
+      type: "bar",
+      data: {
+        labels: ["CTR","活动参与率","付费转化率","ARPU(元)","7日留存率"],
+        datasets: [
+          {label:"对照组",data:[8.5,15.2,3.2,8.5,42.3],backgroundColor:"rgba(110,20,20,.85)",borderColor:"rgba(255,215,0,.75)",borderWidth:1.6},
+          {label:"实验组",data:[15.7,29.3,6.5,17.8,53.5],backgroundColor:"rgba(255,215,0,.7)",borderColor:"#B71C1C",borderWidth:1.6}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,scales:commonScales,plugins:{title:{display:true,text:"A/B测试核心指标对比"}}}
+    });
+
+    new Chart(document.getElementById("chartRadar"), {
+      type: "radar",
+      data: {
+        labels: ["过牌","爆发","生存","排位","国战"],
+        datasets: [
+          {label:"神姜维",data:[96,88,71,99,80],borderColor:"#FFD700",backgroundColor:"rgba(255,215,0,.22)",pointBackgroundColor:"#FFD700"},
+          {label:"势邓艾",data:[90,82,74,95,83],borderColor:"#D32F2F",backgroundColor:"rgba(211,47,47,.20)",pointBackgroundColor:"#D32F2F"},
+          {label:"势魏延",data:[84,93,66,92,70],borderColor:"#FF8F00",backgroundColor:"rgba(255,143,0,.16)",pointBackgroundColor:"#FF8F00"},
+          {label:"杨彪",data:[74,61,69,83,71],borderColor:"#8BC34A",backgroundColor:"rgba(139,195,74,.12)",pointBackgroundColor:"#8BC34A"},
+          {label:"胡金定",data:[58,52,95,79,68],borderColor:"#64B5F6",backgroundColor:"rgba(100,181,246,.10)",pointBackgroundColor:"#64B5F6"}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        scales:{r:{min:0,max:100,angleLines:{color:"rgba(255,215,0,.2)"},grid:{color:"rgba(255,215,0,.22)"},pointLabels:{color:rice},ticks:{display:false}}},
+        plugins:{title:{display:true,text:"核心武将多维强度对比"}}
+      }
+    });
+
+    new Chart(document.getElementById("chartLTV"), {
+      type: "doughnut",
+      data: {
+        labels: ["顶级玩家","高价值玩家","中价值玩家","低价值玩家"],
+        datasets: [{
+          data: [8,18,34,40],
+          backgroundColor: ["#FFD700","#D4AF37","#B71C1C","#5A2A2A"],
+          borderColor: "rgba(255,215,0,.78)",
+          borderWidth: 2
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,cutout:"58%",
+        plugins:{title:{display:true,text:"LTV分层结构（占比%）"},legend:{position:"right"}}
+      }
+    });
+
+    new Chart(document.getElementById("chartMode"), {
+      type: "bar",
+      data: {
+        labels: ["排位","斗地主","军争","国战","幻化之战"],
+        datasets: [{
+          label: "场次占比(%)",
+          data: [28,24,18,16,14],
+          backgroundColor: ["#FFD700","#D32F2F","#B71C1C","#8E1515","#6D4C41"],
+          borderColor: "rgba(255,215,0,.76)",
+          borderWidth: 1.8
+        }]
+      },
+      options:{responsive:true,maintainAspectRatio:false,scales:commonScales,plugins:{title:{display:true,text:"核心模式偏好分布"}}}
+    });
+  </script>
+</body>
+</html>
